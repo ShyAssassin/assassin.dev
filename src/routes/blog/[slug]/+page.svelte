@@ -1,37 +1,41 @@
 <script lang="ts">
     import mermaid from "mermaid";
     import { onMount } from "svelte";
+    import "katex/dist/katex.min.css";
     import type { PageData } from "./$types";
 
     mermaid.initialize({ startOnLoad: false });
     let { data }: { data: PageData } = $props();
 
-    onMount(async () => {
-        const elements = document.querySelectorAll("pre code.language-mermaid");
+    async function renderMermaid() {
+        const elements = document.querySelectorAll("pre.language-mermaid code");
         for (const element of elements as NodeListOf<HTMLElement>) {
             const graph = element.textContent;
+            const preElement = element.closest("pre");
             const id = `mermaid-${crypto.randomUUID()}`;
-            const originalParentElement = element.parentElement;
+
+            if (!preElement) continue; // Something went wrong
             const originalChildren = new Set(document.body.children);
             if ((element.parentElement || element.innerHTML) && graph?.trim()) {
                 try {
                     const render = await mermaid.render(id, graph);
-                    element.parentElement!.innerHTML = render.svg;
+                    preElement.innerHTML = render.svg; // Place the svg
                 } catch (err) {
                     console.error("Mermaid render error:", err);
-
                     // Mermaid leaves stray SVGs in the body on errors
                     // So we just move them into place where they belong
                     for (const node of Array.from(document.body.children)) {
                         if (!originalChildren.has(node)) {
-                            originalParentElement!.innerHTML = "";
-                            originalParentElement!.appendChild(node);
+                            preElement.innerHTML = "";
+                            preElement.appendChild(node);
                         }
                     }
                 }
             }
         }
-    });
+    }
+
+    onMount(renderMermaid);
 </script>
 
 <svelte:head>
@@ -42,11 +46,6 @@
     <meta property="og:image" content={data.post.bannerImage || "/favicon.svg"} />
     <meta property="og:url" content={`https://assassin.dev/blog/${data.post.slug}`} />
 
-    <link rel="stylesheet"
-        crossorigin="anonymous"
-        href="https://cdn.jsdelivr.net/npm/katex@0.18.4/dist/katex.min.css"
-        integrity="sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ"
-    />
 </svelte:head>
 
 <article>

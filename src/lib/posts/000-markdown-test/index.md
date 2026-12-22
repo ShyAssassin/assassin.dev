@@ -17,10 +17,8 @@ consectetur ligula, non rutrum augue. Ut maximus ultricies leo quis lacinia. Pro
 Quisque aliquet augue eget leo sollicitudin imperdiet. Vivamus commodo libero ac tristique egestas. Ut in bibendum ipsum,
 vitae varius dolor. Fusce eu nisl et nunc dignissim venenatis.
 
-
 # Image
 ![Test Image](assets/imageTest.png)
-
 
 # Text Edge Cases
 Escaped characters: \*asterisk\*, \`backtick\`, \_underscore\_
@@ -36,34 +34,38 @@ The quick brown fox jumps over the lazy dog while packing five dozen liquor jugs
 
 Inline HTML: Water<sub>2</sub>O, x<sup>2</sup>, press <kbd>Ctrl</kbd>+<kbd>C</kbd>, this is <mark>highlighted text</mark>.
 
-
 # Formatting
 - List item 1
-    - List item 2
-    - [x] Task item 1
-    - [ ] Todo Task item 2
+  - List item 2
+  - [x] Task item 1
+  - [ ] Todo Task item 2
 - List item 3
 
 1. First step
 2. Second step
-    1. Nested step A
-    2. Nested step B
+   1. Nested step A
+   2. Nested step B
 3. Third step
 
+`inline code` _italic text_, *bold text* ~~strikethrough~~. [link :3](https://www.example.com)
 
-`inline code` *italic text*, **bold text** ~~strikethrough~~. [link :3](https://www.example.com)
 > Ut iaculis, tortor nec ornare scelerisque, urna libero luctus urna, sed rhoncus lorem neque vitae ligula
+>
 > > neque vitae ligula. Phasellus imperdiet lorem ut libero bibendum ultricies. Integer maximus tincidunt urna et placerat.
 
-
 # Headings
-# H1 Heading
-## H2 Heading
-### H3 Heading
-#### H4 Heading
-##### H5 Heading
-###### H6 Heading
 
+# H1 Heading
+
+## H2 Heading
+
+### H3 Heading
+
+#### H4 Heading
+
+##### H5 Heading
+
+###### H6 Heading
 
 # Code blocks
 ```rust
@@ -81,51 +83,50 @@ impl Default for Cursor {
 }
 ```
 
-
 # Math
-Inline math: $b \pm \frac{b^2 - 4ac}{2a}$ yipee!
-$$
+Inline math: $`b \pm \frac{b^2 - 4ac}{2a}`$ yipee!
+
+```math
 L_o(p, \omega_o) = L_e(p, \omega_o) + \int_{\Omega^+} f_r(p, \omega_i, \omega_o) \, L_i(p, \omega_i) \, (n \cdot \omega_i) \, d\omega_i
-$$
+```
 
 Matrix:
-$$
+
+```math
 A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}
-$$
+```
 
 Multi-line aligned equations:
-$$
+
+```math
 \begin{aligned}
 x &= y + 1 \\
 y &= z - 2
 \end{aligned}
-$$
+```
 
-Greek letters and symbols inline: $\alpha, \beta, \gamma, \sum_{i=1}^{n} i, \infty, \sqrt{2}$
-
-
+Greek letters and symbols inline: $`\alpha, \beta, \gamma, \sum_{i=1}^{n} i, \infty, \sqrt{2}`$
 
 # Tables
 
 ## Basic table
 | Name | Role | Score |
-| ----- | ----- | ----- |
+| --- | --- | --- |
 | Alice | Admin | 90 |
-| Bob   | User  | 75 |
+| Bob | User | 75 |
 
 ## Column alignment
 | Name | Role | Score |
-| :--- | :----: | ----: |
+| :--- | :---: | ---: |
 | Alice | Admin | 90 |
-| Bob   | User  | 75 |
+| Bob | User | 75 |
 
 ## Empty cells
 | Name | Role | Score |
 | --- | --- | --- |
-| Alice | Admin | |
-| Bob   |      | 75 |
-|       | User | — |
-
+| Alice | Admin |  |
+| Bob |  | 75 |
+|  | User | — |
 
 # Graphs
 
@@ -187,9 +188,7 @@ classDiagram
     }
 ```
 
-
 ### Footnotes
 Lorem ipsum dolor sit amet, consectetur adipiscing elit.[^1]
 
 [^1]: Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-
