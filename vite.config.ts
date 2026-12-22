@@ -3,14 +3,16 @@ import { defineConfig } from "vite";
 import adapter from "@sveltejs/adapter-auto";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { diagram } from "@mdsvex/plugin-diagram";
+import { anchors } from "@mdsvex/plugin-anchors";
 import { code_blocks } from "@mdsvex/plugin-code-blocks";
 
 export default defineConfig({
     plugins: [
         mdsvex({
+            heading_ids: true,
             math: { renderer: "katex" },
             extensions: [".svx", ".md", ".mdx"],
-            plugins: [code_blocks(), diagram()],
+            plugins: [anchors(), diagram(), code_blocks()],
         }),
         sveltekit({
             compilerOptions: {
