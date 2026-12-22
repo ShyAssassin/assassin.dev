@@ -1,13 +1,16 @@
-import adapter from "@sveltejs/adapter-auto";
-import { sveltekit } from "@sveltejs/kit/vite";
 import { mdsvex } from "mdsvex";
 import { defineConfig } from "vite";
+import adapter from "@sveltejs/adapter-auto";
+import { sveltekit } from "@sveltejs/kit/vite";
+import { diagram } from "@mdsvex/plugin-diagram";
+import { code_blocks } from "@mdsvex/plugin-code-blocks";
 
 export default defineConfig({
     plugins: [
         mdsvex({
             math: { renderer: "katex" },
             extensions: [".svx", ".md", ".mdx"],
+            plugins: [code_blocks(), diagram()],
         }),
         sveltekit({
             compilerOptions: {
